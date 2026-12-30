@@ -39,18 +39,13 @@
       }
       .wrap { max-width: 1080px; margin: 0 auto; padding: 14px 14px 8px; }
 
-      /* ---------- disclaimer ---------- */
-      .disclaimer {
-        display: flex; gap: 10px; align-items: flex-start;
-        background: rgba(245,181,63,.09);
-        border: 1px solid rgba(245,181,63,.45);
-        border-radius: 12px;
-        padding: 11px 14px;
-        font-size: 14.5px;
-        color: #f3d9a4;
+      /* ---------- page title ---------- */
+      .page-title {
+        margin: 4px 2px 2px;
+        font-size: 24px; font-weight: 800; letter-spacing: .04em;
+        color: var(--ink);
       }
-      .disclaimer svg { flex: 0 0 auto; margin-top: 2px; }
-      .disclaimer strong { color: var(--amber); }
+      .explain[hidden] { display: none; }
 
       /* ---------- panels ---------- */
       .panel {
@@ -374,14 +369,7 @@
   </head>
   <body>
     <main class="wrap">
-      <div class="disclaimer" role="note">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path d="M12 3.5 22 20H2L12 3.5Z" stroke="#f5b53f" stroke-width="1.8" stroke-linejoin="round"/>
-          <path d="M12 10v4.6" stroke="#f5b53f" stroke-width="2" stroke-linecap="round"/>
-          <circle cx="12" cy="17.4" r="1.15" fill="#f5b53f"/>
-        </svg>
-        <div><strong>定性演示模型：</strong>未用现场数据标定，数值只用来理解前馈控制思路，<strong>不能直接用于生产参数</strong>。</div>
-      </div>
+      <h1 class="page-title">二润水分温度预测</h1>
 
       <!-- prediction -->
       <section class="panel" aria-label="出口预测">
@@ -422,8 +410,8 @@
             </div>
           </div>
         </div>
-        <div class="explain" id="explain" aria-live="polite">
-          <span class="e-tag">玩法</span><span id="explainText">正常工况是 14000 kg/h（14 吨/小时）。纯蒸汽总流量按现场流量计读数填写（表上显示多少填多少），回风温度在热风温度旁。先点下面一个情景，看入口一变出口会偏多少；再点底部「一键前馈自动调节」，看它怎么提前把蒸汽、混合喷嘴、热风和风机算好、把出口拉回容差内。</span>
+        <div class="explain" id="explain" aria-live="polite" hidden>
+          <span class="e-tag"></span><span id="explainText"></span>
         </div>
 
         <div class="scenarios">
@@ -828,6 +816,7 @@
 
         function setExplain(tag, text, isAuto) {
           var box = $("explain");
+          box.hidden = false;
           box.className = "explain" + (isAuto ? " auto" : "");
           box.querySelector(".e-tag").textContent = tag;
           $("explainText").textContent = text;
@@ -972,7 +961,7 @@
           setMode(false);
           hideSuggest();
           render();
-          setExplain("玩法", "已回到正常工况：物料流量 14000 kg/h（14.0 吨/小时）、入口 38°C、16% 水分、纯蒸汽总流量按表填 900 kg/h、回风温度 65°C，预测出口正好在目标上。再点一个情景，或者直接拖任意滑杆试试。", false);
+          setExplain("已恢复", "已回到正常工况：物料流量 14000 kg/h（14.0 吨/小时）、入口 38°C、16% 水分、纯蒸汽总流量按表填 900 kg/h、回风温度 65°C，预测出口正好在目标上。再点一个情景，或者直接拖任意滑杆试试。", false);
         });
 
         /* ---- manual input ---- */
